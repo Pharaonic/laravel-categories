@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to this project are documented here.
+
+## 6.0.0 - Unreleased
+
+### Added
+
+- First release of `pharaonic/laravel-categories`, the successor of `pharaonic/laravel-categorizable`, for Laravel 6 on PHP 8.0.
+- `Category` model: typed and untyped categories, a parent, a position among siblings, a description, and a slug from Laravel Sluggable; names and descriptions translated through Laravel Translatable with a custom model.
+- A closure-table tree: `parent()`, `children()`, `ancestors()`, `descendants()`, `isDescendantOf()`, `moveTo()`, `Category::tree()` and `subtree()` in one query, `Category::reorder()`, and the `ofType`, `roots` and `ordered` scopes. Cycles, parents of another type and missing parents are refused (`CategoryTreeException`).
+- `children_on_delete`: refuse to delete a category with children (`restrict`, the default), delete the whole subtree (`cascade`), or move the children up (`reparent`).
+- `HasCategories` for any Eloquent model: attach, detach, sync and clear categories given as models or keys; `hasCategory()`, `hasAnyCategories()` and `hasAllCategories()`, optionally including the categories below; per-model order; one primary category per model, enforced by a unique index; the `withAnyCategories`, `withAllCategories`, `withoutCategories`, `withoutAnyCategories` and `withCategoriesCount` scopes.
+- Integer, UUID and ULID category keys; integer, UUID, ULID and string keys for categorized models.
+- Events dispatched after the transaction commits: `CategoryCreated`, `CategoryMoved`, `CategoryDeleted`, `CategoriesAttached`, `CategoriesDetached`, `CategoriesSynced` and `PrimaryCategoryChanged`.
+- `categories:repair`, which rebuilds the closure table from `parent_id` and deletes the links of missing models; a dry run unless `--apply` is given.
+- English and Arabic messages.
