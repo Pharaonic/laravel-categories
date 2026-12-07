@@ -297,6 +297,8 @@ class Category extends Model
 
     /**
      * The parent category; none for a root.
+     *
+     * @return BelongsTo<Category, $this>
      */
     public function parent(): BelongsTo
     {
@@ -305,6 +307,8 @@ class Category extends Model
 
     /**
      * The categories directly below, in their order.
+     *
+     * @return HasMany<Category, $this>
      */
     public function children(): HasMany
     {
@@ -316,6 +320,8 @@ class Category extends Model
 
     /**
      * Every category above, the root first: the breadcrumbs without the category itself.
+     *
+     * @return BelongsToMany<Category, $this>
      */
     public function ancestors(): BelongsToMany
     {
@@ -327,6 +333,8 @@ class Category extends Model
 
     /**
      * Every category below, at any depth: the nearest first, then in sibling order.
+     *
+     * @return BelongsToMany<Category, $this>
      */
     public function descendants(): BelongsToMany
     {
@@ -339,6 +347,8 @@ class Category extends Model
 
     /**
      * The categorizables rows of the category: one per categorized model.
+     *
+     * @return HasMany<Categorizable, $this>
      */
     public function categorizables(): HasMany
     {
@@ -349,6 +359,7 @@ class Category extends Model
      * The models of one class that are in the category itself (not below it).
      *
      * @param  string  $class  a model class
+     * @return CategoriesMorphToMany<Model, $this>
      */
     public function models(string $class): CategoriesMorphToMany
     {
@@ -375,6 +386,8 @@ class Category extends Model
 
     /**
      * Only categories of the type: null for untyped categories.
+     *
+     * @param  Builder<Category>  $query
      */
     public function scopeOfType(Builder $query, ?string $type): void
     {
@@ -385,6 +398,8 @@ class Category extends Model
 
     /**
      * Only categories without a parent.
+     *
+     * @param  Builder<Category>  $query
      */
     public function scopeRoots(Builder $query): void
     {
@@ -393,6 +408,8 @@ class Category extends Model
 
     /**
      * In sibling order: position, then name, then key.
+     *
+     * @param  Builder<Category>  $query
      */
     public function scopeOrdered(Builder $query): void
     {
@@ -448,6 +465,7 @@ class Category extends Model
      * parent's key (roots under the empty string).
      *
      * @return array<string, list<Category>>
+     * @param  Builder<Category>  $query
      */
     private static function assemble(Builder $query): array
     {
@@ -756,6 +774,8 @@ class Category extends Model
 
     /**
      * A closure relation from this category: ancestors or descendants, without itself.
+     *
+     * @return BelongsToMany<Category, $this>
      */
     private function closureRelation(string $from, string $to): BelongsToMany
     {

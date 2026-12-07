@@ -21,6 +21,11 @@ use Stringable;
  * bigint or uuid with varchar, the model key column is cast to text where it
  * is compared with categorizable_id.
  *
+ * @template TRelatedModel of Model
+ * @template TDeclaringModel of Model
+ *
+ * @extends MorphToMany<TRelatedModel, TDeclaringModel>
+ *
  * @internal
  */
 class CategoriesMorphToMany extends MorphToMany
@@ -70,7 +75,7 @@ class CategoriesMorphToMany extends MorphToMany
     }
 
     /**
-     * @param  Builder|null  $query
+     * @param  Builder<TRelatedModel>|null  $query
      * @return $this
      */
     protected function performJoin($query = null)
@@ -95,8 +100,10 @@ class CategoriesMorphToMany extends MorphToMany
     }
 
     /**
+     * @param  Builder<TRelatedModel>  $query
+     * @param  Builder<TDeclaringModel>  $parentQuery
      * @param  array<int, mixed>|mixed  $columns
-     * @return Builder
+     * @return Builder<TRelatedModel>
      */
     public function getRelationExistenceQuery(Builder $query, Builder $parentQuery, $columns = ['*'])
     {

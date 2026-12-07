@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Pharaonic\Laravel\Categories\Models;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphPivot;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -72,6 +73,8 @@ class Categorizable extends MorphPivot
 
     /**
      * The category.
+     *
+     * @return BelongsTo<Category, $this>
      */
     public function category(): BelongsTo
     {
@@ -80,6 +83,8 @@ class Categorizable extends MorphPivot
 
     /**
      * The categorized model.
+     *
+     * @return MorphTo<Model, $this>
      */
     public function categorizable(): MorphTo
     {
