@@ -34,7 +34,7 @@ abstract class RefreshDatabaseTestCase extends TestCase
     }
 
     /**
-     * Laravel 7 opens no transaction around a test on an in-memory database,
+     * Laravel 8 opens no transaction around a test on an in-memory database,
      * so the tests take the path of a conventional one, which it opens.
      */
     protected function usingInMemoryDatabase(): bool

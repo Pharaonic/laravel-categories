@@ -4,8 +4,8 @@ Install the package with Composer and run the migrations.
 
 ### Requirements
 
-- PHP 8.0
-- Laravel 7.x (7.30 or later)
+- PHP 8.0 or 8.1
+- Laravel 8.x (8.75 or later)
 - `pharaonic/laravel-sluggable` (installed with the package) for category slugs
 - Optional: `pharaonic/laravel-translatable` to translate category names and descriptions
 
