@@ -29,7 +29,7 @@ final class SyncCategoriesAction
 {
     /**
      * @param  list<int|string>  $keys
-     * @return array{attached: Collection, detached: Collection}
+     * @return array{attached: Collection<int, Category>, detached: Collection<int, Category>}
      *
      * @throws InvalidArgumentException when a category is not of the type
      */

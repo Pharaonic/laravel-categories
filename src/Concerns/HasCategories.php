@@ -93,7 +93,7 @@ trait HasCategories
      * The model's categories of a type (null for untyped categories), from the
      * loaded categories relation, loading it when it is not loaded.
      *
-     * @return Collection of Category models
+     * @return Collection<int, Category>
      */
     public function categoriesOfType(?string $type): Collection
     {
@@ -121,7 +121,7 @@ trait HasCategories
      * Attach categories, in the order given, after the model's other
      * categories. Returns the categories given.
      *
-     * @return Collection of Category models
+     * @return Collection<int, Category>
      */
     public function attachCategories(mixed $categories): Collection
     {
@@ -151,7 +151,7 @@ trait HasCategories
      * when it is omitted): missing ones are attached, the others of the type
      * detached. Every category given must be of the type.
      *
-     * @return array{attached: Collection, detached: Collection}
+     * @return array{attached: Collection<int, Category>, detached: Collection<int, Category>}
      */
     public function syncCategories(mixed $categories, ?string $type = Category::ANY_TYPE): array
     {

@@ -406,7 +406,7 @@ class Category extends Model
      * query: the roots, in order, each with its `children` relation set, down
      * to the leaves.
      *
-     * @return Collection of Category models
+     * @return Collection<int, Category>
      */
     public static function tree(?string $type = self::ANY_TYPE): Collection
     {
