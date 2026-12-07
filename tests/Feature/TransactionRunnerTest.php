@@ -8,8 +8,8 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Pharaonic\Laravel\Categories\Exceptions\RetryableWriteException;
 use Pharaonic\Laravel\Categories\Models\Category;
-use Pharaonic\Laravel\Categories\Tests\Fixtures\NonUniqueSlugCategory;
 use Pharaonic\Laravel\Categories\Support\TransactionRunner;
+use Pharaonic\Laravel\Categories\Tests\Fixtures\NonUniqueSlugCategory;
 use Pharaonic\Laravel\Categories\Tests\TestCase;
 
 class TransactionRunnerTest extends TestCase
