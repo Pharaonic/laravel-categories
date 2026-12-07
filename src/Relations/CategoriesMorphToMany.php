@@ -50,7 +50,7 @@ class CategoriesMorphToMany extends MorphToMany
     /**
      * Keys of the categorized models are bound as strings with the "string" key type.
      *
-     * @param  array<int, Model>  $models
+     * @param  array<int, TDeclaringModel>  $models
      * @param  string|null  $key
      * @return array<mixed>
      */
