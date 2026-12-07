@@ -32,13 +32,4 @@ abstract class RefreshDatabaseTestCase extends TestCase
     {
         // Done before the test transaction began.
     }
-
-    /**
-     * Laravel 10 opens no transaction around a test on an in-memory database,
-     * so the tests take the path of a conventional one, which it opens.
-     */
-    protected function usingInMemoryDatabase(): bool
-    {
-        return false;
-    }
 }
