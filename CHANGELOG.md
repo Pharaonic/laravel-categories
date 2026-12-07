@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 9.0.1 - Unreleased
+
+### Fixed
+
+- Many writers creating categories with the same name at the same moment could fail with a slug conflict: each round of retries lets only one of them through, and five rounds were not enough. A slug taken by another writer now has its own, larger retry budget, with a wider random pause so the writers stop picking the same next slug.
+
 ## 9.0.0 - 2026-12-07
 
 First release of the Laravel 9 line, built from 8.0.0.
