@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 11.0.2 - Unreleased
+
+### Fixed
+
+- A crowd of more than about 25 writers creating categories with the same name at the same moment could still fail with a slug conflict. A slug conflict now runs again as long as another writer saved in between (up to 200 runs, a guard against a runaway loop).
+- A slug refused twice is not a race (for example with Sluggable set not to make slugs unique): the database error now reaches the caller at once instead of a "changed at the same time" error after every retry.
+
 ## 11.0.1 - 2026-12-07
 
 ### Fixed
