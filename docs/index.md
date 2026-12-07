@@ -19,13 +19,13 @@ breadcrumbs:
 card:
   topic: database
   icon: folder
-  tags: categories category tree hierarchy nested closure-table eloquent polymorphic breadcrumbs primary-category ordering translations categorizable
+  tags: categories category tree hierarchy nested closure-table eloquent polymorphic breadcrumbs primary-category ordering translations categorizable ai-ready laravel-boost
   description: "Hierarchical categories for any Eloquent model: a closure-table tree with moves and ordering, typed categories, one primary category per model, and queries that include the categories below."
 
 seo:
   title: "{package.fullName} - Hierarchical Categories for Eloquent Models"
   description: "{package.name} adds a category tree to Laravel Eloquent models: a closure table for ancestors and descendants in one query, moves, sibling order, typed categories, a primary category per model and queries that include subcategories. {package.downloadsShort}+ downloads, {package.license} licensed."
-  keywords: laravel categories, laravel category tree, eloquent categories, laravel nested categories, laravel closure table, laravel hierarchical categories, laravel breadcrumbs, laravel primary category, laravel categorizable
+  keywords: laravel categories, laravel category tree, eloquent categories, laravel nested categories, laravel closure table, laravel hierarchical categories, laravel breadcrumbs, laravel primary category, laravel categorizable, laravel boost, ai ready
   author: Pharaonic
   images:
     - "{package.cover}"
