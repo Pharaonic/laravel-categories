@@ -53,9 +53,9 @@ test('other lost races keep the shorter budget', function () {
 });
 
 test('a slug refused twice is reported rather than retried', function () {
-    // The model's Sluggable options do not make slugs unique, so every run picks the same
-    // taken slug: that is not a race, and the database error reaches the
-    // caller.
+    // The model's Sluggable options do not make slugs unique, so every run
+    // picks the same taken slug: that is not a race, and the database error
+    // reaches the caller.
     NonUniqueSlugCategory::create(['name' => 'Phones']);
 
     expect(static function (): void {
