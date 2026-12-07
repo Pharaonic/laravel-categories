@@ -52,6 +52,8 @@ final class ModelResolver
 
     /**
      * A query on the category model without its global scopes.
+     *
+     * @return Builder<Category>
      */
     public static function categoryQuery(): Builder
     {

@@ -62,6 +62,8 @@ trait HasCategories
     /**
      * The model's categories, in the model's order (position, then when
      * attached), with the link's position and is_primary on `pivot`.
+     *
+     * @return CategoriesMorphToMany<Category, $this>
      */
     public function categories(): CategoriesMorphToMany
     {
@@ -283,6 +285,8 @@ trait HasCategories
 
     /**
      * Models in at least one of the categories, or below them with $includeDescendants.
+     *
+     * @param  Builder<static>  $query
      */
     public function scopeWithAnyCategories(Builder $query, mixed $categories, bool $includeDescendants = false): void
     {
@@ -291,6 +295,8 @@ trait HasCategories
 
     /**
      * Models in every one of the categories, or below each of them with $includeDescendants.
+     *
+     * @param  Builder<static>  $query
      */
     public function scopeWithAllCategories(Builder $query, mixed $categories, bool $includeDescendants = false): void
     {
@@ -299,6 +305,8 @@ trait HasCategories
 
     /**
      * Models in none of the categories, nor below them with $includeDescendants.
+     *
+     * @param  Builder<static>  $query
      */
     public function scopeWithoutCategories(Builder $query, mixed $categories, bool $includeDescendants = false): void
     {
@@ -307,6 +315,8 @@ trait HasCategories
 
     /**
      * Models without any category (of the type).
+     *
+     * @param  Builder<static>  $query
      */
     public function scopeWithoutAnyCategories(Builder $query, ?string $type = Category::ANY_TYPE): void
     {
@@ -315,6 +325,8 @@ trait HasCategories
 
     /**
      * Add a `categories_count` column with how many categories (of the type) each model has.
+     *
+     * @param  Builder<static>  $query
      */
     public function scopeWithCategoriesCount(Builder $query, ?string $type = Category::ANY_TYPE): void
     {

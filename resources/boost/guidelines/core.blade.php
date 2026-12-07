@@ -1,6 +1,6 @@
 ## Laravel Categories (pharaonic/laravel-categories)
 
-Hierarchical categories for Eloquent models: typed trees on a closure table, ordered siblings, per-model order and one primary category per model, with the database keeping the tree free of cycles and orphans. The `categories-development` skill holds the full API, events and testing; it is a Boost 2 addition, and Boost 1, the release for Laravel 10, installs this guideline only.
+Hierarchical categories for Eloquent models: typed trees on a closure table, ordered siblings, per-model order and one primary category per model, with the database keeping the tree free of cycles and orphans. Use the `categories-development` skill for the full API, events and testing; Boost 2 installs it, Boost 1 installs this guideline only.
 
 ### Conventions
 

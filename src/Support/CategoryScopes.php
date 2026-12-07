@@ -22,6 +22,10 @@ final class CategoryScopes
 {
     /**
      * Models in at least one of the categories. An empty list matches no model.
+     *
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
      */
     public static function withAny(Builder $query, mixed $categories, bool $includeDescendants): void
     {
@@ -40,6 +44,10 @@ final class CategoryScopes
 
     /**
      * Models in every one of the categories. An empty list matches every model.
+     *
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
      */
     public static function withAll(Builder $query, mixed $categories, bool $includeDescendants): void
     {
@@ -52,6 +60,10 @@ final class CategoryScopes
 
     /**
      * Models in none of the categories. An empty list excludes no model.
+     *
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
      */
     public static function without(Builder $query, mixed $categories, bool $includeDescendants): void
     {
@@ -68,6 +80,10 @@ final class CategoryScopes
 
     /**
      * Models without any category (of the type).
+     *
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
      */
     public static function withoutAny(Builder $query, ?string $type): void
     {
@@ -81,6 +97,10 @@ final class CategoryScopes
 
     /**
      * Add a `categories_count` column: how many categories (of the type) each model has.
+     *
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
      */
     public static function withCount(Builder $query, ?string $type): void
     {

@@ -19,6 +19,10 @@ final class TypedResults
 {
     /**
      * The model of an Eloquent query.
+     *
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
      */
     public static function model(Builder $query): Model
     {
@@ -67,6 +71,7 @@ final class TypedResults
      *
      * @template T of Model
      *
+     * @param  Builder<T>  $query
      * @param  class-string<T>  $class
      * @return list<T>
      */

@@ -39,7 +39,7 @@ Laravel Boost guideline and skill included, so php artisan boost:install teaches
 :::
 
 :::success AI Ready
-Laravel Categories ships Laravel Boost resources: a guideline loaded in every session, which Boost 1 installs on Laravel 10, and a `categories-development` skill for Boost 2. Run `php artisan boost:install` and Claude Code, Cursor, Codex, Copilot or Gemini CLI write correct category code. See [AI Ready](#ai-ready).
+Laravel Categories ships Laravel Boost resources: a guideline loaded in every session and a `categories-development` skill, both installed by Boost 2. Run `php artisan boost:install` and Claude Code, Cursor, Codex, Copilot or Gemini CLI write correct category code. See [AI Ready](#ai-ready).
 :::
 
 :::info Quick Tip

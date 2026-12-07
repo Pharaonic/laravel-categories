@@ -31,5 +31,5 @@ items:
     text: "Integer, UUID or ULID category keys, and integer, UUID, ULID or string keys for categorized models."
   - icon: bot
     title: AI Ready
-    text: "Ships a Laravel Boost guideline, installed by `php artisan boost:install`, so Claude Code, Cursor, Codex or Copilot know the package; the `categories-development` skill is a Boost 2 addition."
+    text: "Ships a Laravel Boost guideline, installed by `php artisan boost:install`, with the `categories-development` skill, so Claude Code, Cursor, Codex or Copilot know the package."
 ---

@@ -16,7 +16,7 @@ Boost finds the package's guideline and skill in `vendor/` and lists Laravel Cat
 php artisan boost:update
 ```
 
-Requirements: Laravel 10.49 or later with Boost 1 (1.8), which installs the guideline. The skill ships too and is a Boost 2 addition: Boost 2 needs Laravel 11.45.3 or later, so on Laravel 10 your agent gets the guideline only.
+Requirements: Boost 2 (Laravel 11.45.3 or later, PHP 8.2+) installs the guideline and the skill; Boost 1 installs the guideline only.
 
 ### What the Agent Learns
 
