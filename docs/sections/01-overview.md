@@ -2,6 +2,7 @@
 - Laravel Package {color=blue}
 - {release.label} {color=green}
 - {package.license} License {color=purple}
+- AI Ready {color=violet}
 :::
 
 # Categories
@@ -26,6 +27,19 @@ Scopes and checks that also match every category below the ones given.
 
 ### Typed and Translated {icon="translate"}
 One tree per type, and translated names through a custom model.
+
+### Events After Commit {icon="bolt"}
+Every change dispatches its event once the transaction commits.
+
+### Any Key Type {icon="database"}
+Integer, UUID or ULID keys for categories and for categorized models.
+
+### AI Ready {icon="bot"}
+Laravel Boost guideline and skill included, so php artisan boost:install teaches your coding agent the package.
+:::
+
+:::success AI Ready
+Laravel Categories ships Laravel Boost resources: a guideline loaded in every session, which Boost 1 installs on Laravel 10, and a `categories-development` skill for Boost 2. Run `php artisan boost:install` and Claude Code, Cursor, Codex, Copilot or Gemini CLI write correct category code. See [AI Ready](#ai-ready).
 :::
 
 :::info Quick Tip

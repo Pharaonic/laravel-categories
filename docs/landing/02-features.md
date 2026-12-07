@@ -23,4 +23,13 @@ items:
   - icon: translate
     title: Typed and Translated
     text: Separate trees per type, and translated names through a custom model.
+  - icon: bolt
+    title: Events After Commit
+    text: "Created, moved, deleted, attached, synced and primary-changed events, dispatched once the transaction commits."
+  - icon: database
+    title: Any Key Type
+    text: "Integer, UUID or ULID category keys, and integer, UUID, ULID or string keys for categorized models."
+  - icon: bot
+    title: AI Ready
+    text: "Ships a Laravel Boost guideline, installed by `php artisan boost:install`, so Claude Code, Cursor, Codex or Copilot know the package; the `categories-development` skill is a Boost 2 addition."
 ---

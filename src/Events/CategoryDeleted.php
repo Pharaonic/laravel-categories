@@ -16,6 +16,5 @@ final class CategoryDeleted
 {
     public function __construct(
         public Category $category
-    ) {
-    }
+    ) {}
 }

@@ -13,6 +13,4 @@ use RuntimeException;
  * "restrict", or a reorder of categories that are not siblings. Nothing is
  * changed. The message is translated (namespace "categories").
  */
-final class CategoryTreeException extends RuntimeException
-{
-}
+final class CategoryTreeException extends RuntimeException {}

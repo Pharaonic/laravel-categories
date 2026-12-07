@@ -23,6 +23,5 @@ final class CategoriesSynced
         public Model $model,
         public Collection $attached,
         public Collection $detached
-    ) {
-    }
+    ) {}
 }

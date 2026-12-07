@@ -18,6 +18,5 @@ final class CategoryMoved
     public function __construct(
         public Category $category,
         public int|string|null $previousParentKey
-    ) {
-    }
+    ) {}
 }

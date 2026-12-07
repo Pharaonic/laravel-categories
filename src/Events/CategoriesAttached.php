@@ -22,6 +22,5 @@ final class CategoriesAttached
     public function __construct(
         public Model $model,
         public Collection $categories
-    ) {
-    }
+    ) {}
 }

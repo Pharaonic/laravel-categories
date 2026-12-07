@@ -19,6 +19,5 @@ final class PrimaryCategoryChanged
         public Model $model,
         public ?Category $category,
         public ?Category $previous
-    ) {
-    }
+    ) {}
 }
