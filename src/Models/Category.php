@@ -150,7 +150,7 @@ class Category extends Model
                     // can pick the same one; the unique index refuses the
                     // second, which runs again and gets the next slug.
                     if (QueryErrorDetector::isUniqueViolation($exception) && $this->slugTaken()) {
-                        throw new RetryableWriteException(MessageFormatter::format('concurrent_change'), 0, $exception);
+                        throw new RetryableWriteException(MessageFormatter::format('concurrent_change'), TransactionRunner::SLUG_CONFLICT, $exception);
                     }
 
                     throw $exception;
