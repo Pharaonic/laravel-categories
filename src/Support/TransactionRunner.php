@@ -16,10 +16,12 @@ use Throwable;
  * When the write opened the transaction, a lost race (deadlock, serialization
  * failure, lock timeout, locked SQLite database, MariaDB error 1020) runs it
  * again, up to ATTEMPTS times in all, with a short growing jittered pause.
- * A slug another writer took first (SLUG_CONFLICT) has its own budget: when
- * many writers pick the same slug at once, each round lets only one of them
- * through, so a crowd needs about as many rounds as it has writers; the
- * pause is spread wide so the rest stop picking the same next slug.
+ * A slug another writer took first (SLUG_CONFLICT) has its own, much larger
+ * budget: each conflict means another writer saved, so the crowd always
+ * moves on, but a crowd of writers picking the same slug at once needs about
+ * as many rounds as it has writers. The pause is spread wide so the rest stop
+ * picking the same next slug. SLUG_ATTEMPTS only stops a runaway loop; a
+ * slug refused twice is reported at once by the category.
  * The transaction is opened and closed here rather than with Laravel's
  * transaction(), so every line and nesting level behaves the same. Inside a
  * caller's transaction the write runs once in a savepoint, and a lost race
@@ -31,7 +33,7 @@ final class TransactionRunner
 {
     public const ATTEMPTS = 5;
 
-    public const SLUG_ATTEMPTS = 25;
+    public const SLUG_ATTEMPTS = 200;
 
     /**
      * The code of the RetryableWriteException thrown for a slug another
