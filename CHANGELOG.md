@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## 9.0.0 - Unreleased
+## 9.0.0 - 2026-12-07
 
 First release of the Laravel 9 line, built from 8.0.0.
 
@@ -11,7 +11,7 @@ First release of the Laravel 9 line, built from 8.0.0.
 - Laravel 9 on PHP 8.0, 8.1 and 8.2.
 - The same API and behavior as 8.0.0.
 
-## 8.0.0 - Unreleased
+## 8.0.0 - 2026-12-07
 
 First release of the Laravel 8 line, built from 7.0.0.
 
@@ -21,7 +21,7 @@ First release of the Laravel 8 line, built from 7.0.0.
 - The same API and behavior as 7.0.0.
 - Under Laravel Octane, each request and job gets its own transaction tracker for the events (`scoped()`, from Laravel 8).
 
-## 7.0.0 - Unreleased
+## 7.0.0 - 2026-12-07
 
 First release of the Laravel 7 line, built from 6.0.0.
 
@@ -30,7 +30,7 @@ First release of the Laravel 7 line, built from 6.0.0.
 - Laravel 7.30+ on PHP 8.0.
 - The same API and behavior as 6.0.0.
 
-## 6.0.0 - Unreleased
+## 6.0.0 - 2026-12-07
 
 ### Added
 
