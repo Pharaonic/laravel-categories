@@ -27,27 +27,27 @@
     "source": "https://github.com/Pharaonic/laravel-categories"
   },
   "require": {
-    "php": ">=8.2 <8.5",
-    "illuminate/config": "^11.0",
-    "illuminate/console": "^11.0",
-    "illuminate/container": "^11.0",
-    "illuminate/contracts": "^11.0",
-    "illuminate/database": "^11.0",
-    "illuminate/events": "^11.0",
-    "illuminate/support": "^11.0",
-    "illuminate/translation": "^11.0",
-    "pharaonic/laravel-sluggable": "^11.5"
+    "php": ">=8.2 <8.6",
+    "illuminate/config": "^12.0",
+    "illuminate/console": "^12.0",
+    "illuminate/container": "^12.0",
+    "illuminate/contracts": "^12.0",
+    "illuminate/database": "^12.0",
+    "illuminate/events": "^12.0",
+    "illuminate/support": "^12.0",
+    "illuminate/translation": "^12.0",
+    "pharaonic/laravel-sluggable": "^12.5"
   },
   "require-dev": {
     "laravel/pint": "^1.20",
-    "orchestra/testbench": "^9.0",
-    "pestphp/pest": "^3.8",
-    "pharaonic/laravel-translatable": "^11.3",
-    "phpstan/phpstan": "^2.1.1",
-    "phpunit/phpunit": "^11.5.50"
+    "orchestra/testbench": "^10.0",
+    "pestphp/pest": "^3.8 || ^4.0",
+    "pharaonic/laravel-translatable": "^12.3",
+    "phpstan/phpstan": "^2.1.33",
+    "phpunit/phpunit": "^11.5.50 || ^12.5.8"
   },
   "suggest": {
-    "pharaonic/laravel-translatable": "^11.3, for category names and descriptions translated per locale."
+    "pharaonic/laravel-translatable": "^12.3, for category names and descriptions translated per locale."
   },
   "autoload": {
     "psr-4": {
@@ -89,10 +89,7 @@
     },
     "policy": {
       "advisories": {
-        "block": false,
-        "ignore": {
-          "laravel/framework": "No fixed release within Laravel 11; the application chooses the framework release."
-        }
+        "block": false
       }
     },
     "sort-packages": true
