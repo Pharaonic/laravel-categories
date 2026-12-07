@@ -139,8 +139,10 @@ class Category extends Model
      */
     public function save(array $options = [])
     {
-        return (bool) TransactionRunner::run($this->getConnection(), function () use ($options): bool {
-            return $this->restoringOnFailure(function () use ($options): bool {
+        $lostSlug = null;
+
+        return (bool) TransactionRunner::run($this->getConnection(), function () use ($options, &$lostSlug): bool {
+            return $this->restoringOnFailure(function () use ($options, &$lostSlug): bool {
                 try {
                     return (bool) TransactionRunner::once($this->getConnection(), function () use ($options): bool {
                         return $this->performSave($options);
@@ -148,8 +150,15 @@ class Category extends Model
                 } catch (Throwable $exception) {
                     // Sluggable checks the slug with a read, so two writers
                     // can pick the same one; the unique index refuses the
-                    // second, which runs again and gets the next slug.
-                    if (QueryErrorDetector::isUniqueViolation($exception) && $this->slugTaken()) {
+                    // second, which runs again and gets the next slug. A
+                    // fresh run sees the winner's slug, so being refused the
+                    // same slug twice is not a race (Sluggable set not to
+                    // make slugs unique, say): the error goes to the caller.
+                    $slug = QueryErrorDetector::isUniqueViolation($exception) ? $this->takenSlug() : null;
+
+                    if ($slug !== null && $slug !== $lostSlug) {
+                        $lostSlug = $slug;
+
                         throw new RetryableWriteException(MessageFormatter::format('concurrent_change'), TransactionRunner::SLUG_CONFLICT, $exception);
                     }
 
@@ -160,14 +169,15 @@ class Category extends Model
     }
 
     /**
-     * Whether another category has the slug this one was about to be saved with.
+     * The slug this category was about to be saved with, when another
+     * category has it.
      */
-    private function slugTaken(): bool
+    private function takenSlug(): ?string
     {
         $slug = $this->attributes['slug'] ?? null;
 
         if (! is_string($slug) || $slug === '') {
-            return false;
+            return null;
         }
 
         $query = ModelResolver::categoryQuery()->where('slug', $slug);
@@ -176,7 +186,7 @@ class Category extends Model
             $query->whereKeyNot($this->getKey());
         }
 
-        return CategoryTree::current($query)->limit(1)->pluck('slug')->isNotEmpty();
+        return CategoryTree::current($query)->limit(1)->pluck('slug')->isNotEmpty() ? $slug : null;
     }
 
     /**
