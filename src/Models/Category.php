@@ -139,6 +139,7 @@ class Category extends Model
      */
     public function save(array $options = [])
     {
+        /** @var string|null $lostSlug the slug refused in the last run, which a closure below updates */
         $lostSlug = null;
 
         return (bool) TransactionRunner::run($this->getConnection(), function () use ($options, &$lostSlug): bool {
