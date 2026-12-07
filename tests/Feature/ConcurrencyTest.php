@@ -16,6 +16,10 @@ use Symfony\Component\Process\Process;
 
 const CONCURRENCY_WORKERS = 8;
 
+// More writers than TransactionRunner::ATTEMPTS: each round of a slug race
+// lets only one of them through.
+const CONCURRENCY_SLUG_WORKERS = 12;
+
 /**
  * The closure table holds exactly the ancestors parent_id describes.
  */
@@ -45,18 +49,18 @@ function concurrencyAssertClosureMatchesParents(): void
 }
 
 /**
- * Run CONCURRENCY_WORKERS processes together; each gets its arguments from $arguments.
+ * Run $workers processes together; each gets its arguments from $arguments.
  *
  * @param  array<string, string>  $env
  * @param  callable(int): list<string>  $arguments
  * @return list<string>
  */
-function concurrencyRace(array $env, callable $arguments): array
+function concurrencyRace(array $env, callable $arguments, int $workers = CONCURRENCY_WORKERS): array
 {
     $start = (string) (microtime(true) + 3);
     $processes = [];
 
-    for ($i = 0; $i < CONCURRENCY_WORKERS; $i++) {
+    for ($i = 0; $i < $workers; $i++) {
         $args = $arguments($i);
         $action = array_shift($args);
         $process = new Process(
@@ -141,21 +145,21 @@ test('the same name created in separate trees gets separate slugs', function () 
     // two of them from taking the same slug, and the loser runs again.
     $roots = [];
 
-    for ($i = 0; $i < CONCURRENCY_WORKERS; $i++) {
+    for ($i = 0; $i < CONCURRENCY_SLUG_WORKERS; $i++) {
         $roots[] = Category::create(['name' => 'Root '.$i]);
     }
 
     $results = concurrencyRace($this->env, function (int $i) use ($roots): array {
         return ['create', (string) $roots[$i]->getKey()];
-    });
+    }, CONCURRENCY_SLUG_WORKERS);
 
-    $this->assertCount(CONCURRENCY_WORKERS, array_filter($results, static function (string $result): bool {
+    $this->assertCount(CONCURRENCY_SLUG_WORKERS, array_filter($results, static function (string $result): bool {
         return strpos($result, 'key:') === 0;
     }));
 
     $slugs = Category::query()->where('name', 'Child')->pluck('slug')->all();
-    $this->assertCount(CONCURRENCY_WORKERS, $slugs);
-    $this->assertCount(CONCURRENCY_WORKERS, array_unique($slugs));
+    $this->assertCount(CONCURRENCY_SLUG_WORKERS, $slugs);
+    $this->assertCount(CONCURRENCY_SLUG_WORKERS, array_unique($slugs));
 });
 
 test('simultaneous attachments make one link', function () {
