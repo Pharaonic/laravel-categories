@@ -19,15 +19,9 @@ final class CategoriesServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__.'/../config/categories.php', 'pharaonic.categories');
 
         // The after-commit tracker holds the events of open transactions: one
-        // per request or job. scoped() (Laravel 8+) gives Octane and queue
-        // workers a fresh one each time; older lines have no Octane, and a
-        // queue worker's tracker drops what a failed job left open when the
-        // connection's next transaction begins.
-        if (method_exists($this->app, 'scoped')) {
-            $this->app->scoped(Transactions::class);
-        } else {
-            $this->app->singleton(Transactions::class);
-        }
+        // per request or job. scoped() gives Octane and queue workers a fresh
+        // one each time.
+        $this->app->scoped(Transactions::class);
     }
 
     public function boot(): void

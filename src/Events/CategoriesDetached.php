@@ -6,6 +6,7 @@ namespace Pharaonic\Laravel\Categories\Events;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Pharaonic\Laravel\Categories\Models\Category;
 
 /**
  * A model lost categories: detachCategory(), detachCategories() and
@@ -14,6 +15,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 final class CategoriesDetached
 {
+    /**
+     * @param  Collection<int, Category>  $categories
+     */
     public function __construct(
         public Model $model,
         public Collection $categories
