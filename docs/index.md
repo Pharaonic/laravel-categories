@@ -20,12 +20,12 @@ card:
   topic: database
   icon: folder
   tags: categories category tree hierarchy nested closure-table eloquent polymorphic breadcrumbs primary-category ordering translations categorizable ai-ready laravel-boost
-  description: "Hierarchical categories for any Eloquent model: a closure-table tree with moves and ordering, typed categories, one primary category per model, and queries that include the categories below."
+  description: "Nested categories for any Eloquent model: breadcrumbs, subtrees and category filters in one query, moves, ordering and a primary category."
 
 seo:
-  title: "{package.fullName} - Hierarchical Categories for Eloquent Models"
-  description: "{package.name} adds a category tree to Laravel Eloquent models: a closure table for ancestors and descendants in one query, moves, sibling order, typed categories, a primary category per model and queries that include subcategories. {package.downloadsShort}+ downloads, {package.license} licensed."
-  keywords: laravel categories, laravel category tree, eloquent categories, laravel nested categories, laravel closure table, laravel hierarchical categories, laravel breadcrumbs, laravel primary category, laravel categorizable, laravel boost, ai ready
+  title: "{package.fullName} - Nested Categories for Eloquent Models"
+  description: "Nested categories for Laravel Eloquent models: breadcrumbs, category menus and subcategory filters in one query, plus a primary category per model."
+  keywords: laravel categories, laravel nested categories, laravel subcategories, laravel category tree, eloquent categories, laravel category hierarchy, laravel breadcrumbs, laravel closure table, laravel primary category, laravel categorizable, laravel boost
   author: Pharaonic
   images:
     - "{package.cover}"
@@ -38,7 +38,7 @@ seo:
 schema:
   "@type": SoftwareSourceCode
   name: "{package.name}"
-  description: "{package.name} is a Laravel package that puts any Eloquent model in a tree of hierarchical categories kept in a closure table."
+  description: "{package.fullName} is a Laravel package that adds nested, typed categories to any Eloquent model, with breadcrumbs, subtrees and category filters in one query."
   image: "{package.cover}"
   codeRepository: "{package.githubUrl}"
   programmingLanguage: "{package.language}"

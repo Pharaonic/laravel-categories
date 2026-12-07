@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 13.0.1 - Unreleased
+
+### Fixed
+
+- The package page on pharaonic.dev has a shorter title and descriptions that lead with what the package does, and no longer shows the download count.
+
 ## 13.0.0 - 2026-12-07
 
 First release of the Laravel 13 line, built from 12.0.0.
