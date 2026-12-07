@@ -20,6 +20,12 @@ class ConcurrencyTest extends TestCase
 {
     private const WORKERS = 8;
 
+    /**
+     * More writers than TransactionRunner::ATTEMPTS: each round of a slug
+     * race lets only one of them through.
+     */
+    private const SLUG_WORKERS = 12;
+
     /** @var array<string, string> */
     private array $env = [];
 
@@ -90,21 +96,21 @@ class ConcurrencyTest extends TestCase
         // two of them from taking the same slug, and the loser runs again.
         $roots = [];
 
-        for ($i = 0; $i < self::WORKERS; $i++) {
+        for ($i = 0; $i < self::SLUG_WORKERS; $i++) {
             $roots[] = Category::create(['name' => 'Root '.$i]);
         }
 
         $results = $this->race(function (int $i) use ($roots): array {
             return ['create', (string) $roots[$i]->getKey()];
-        });
+        }, self::SLUG_WORKERS);
 
-        $this->assertCount(self::WORKERS, array_filter($results, static function (string $result): bool {
+        $this->assertCount(self::SLUG_WORKERS, array_filter($results, static function (string $result): bool {
             return strpos($result, 'key:') === 0;
         }));
 
         $slugs = Category::query()->where('name', 'Child')->pluck('slug')->all();
-        $this->assertCount(self::WORKERS, $slugs);
-        $this->assertCount(self::WORKERS, array_unique($slugs));
+        $this->assertCount(self::SLUG_WORKERS, $slugs);
+        $this->assertCount(self::SLUG_WORKERS, array_unique($slugs));
     }
 
     public function test_simultaneous_attachments_make_one_link(): void
@@ -167,17 +173,17 @@ class ConcurrencyTest extends TestCase
     }
 
     /**
-     * Run WORKERS processes together; each gets its arguments from $arguments.
+     * Run $workers processes together; each gets its arguments from $arguments.
      *
      * @param  callable(int): list<string>  $arguments
      * @return list<string>
      */
-    private function race(callable $arguments): array
+    private function race(callable $arguments, int $workers = self::WORKERS): array
     {
         $start = (string) (microtime(true) + 3);
         $processes = [];
 
-        for ($i = 0; $i < self::WORKERS; $i++) {
+        for ($i = 0; $i < $workers; $i++) {
             $args = $arguments($i);
             $action = array_shift($args);
             $process = new Process(
