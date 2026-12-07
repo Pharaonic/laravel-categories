@@ -176,6 +176,6 @@ Set up the [translated category model](#custom-and-translated-models), then copy
 
 Replace the old trait and calls with the names in the table above. Once the application works on the new tables, drop `legacy_categorizables`, `legacy_category_translations` and `legacy_categories` with a migration of your own.
 
-### Within the 6.x line
+### Within the 7.x line
 
-This is the first release of the 6.x line. No upgrade steps are needed.
+This is the first release of the 7.x line. It has the same API and behavior as 6.0.0, so no upgrade steps are needed.

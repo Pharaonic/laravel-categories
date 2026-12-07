@@ -14,10 +14,8 @@
 
   class CategoryController extends Controller
   {
-      public function show(string $slug)
+      public function show(Category $category)
       {
-          $category = Category::whereSlug($slug)->firstOrFail();
-
           return view('categories.show', [
               'category' => $category,
               'breadcrumb' => $category->ancestors->concat([$category]),
@@ -64,7 +62,7 @@
   ```php title="routes/web.php"
   use App\Http\Controllers\CategoryController;
 
-  Route::get('categories/{slug}', [CategoryController::class, 'show']);
+  Route::get('categories/{category:slug}', [CategoryController::class, 'show']);
   ```
 
 ### Saving a product form

@@ -86,7 +86,7 @@ composer require pharaonic/laravel-translatable
       public function up(): void
       {
           Schema::create('category_translations', function (Blueprint $table) {
-              $table->bigIncrements('id');
+              $table->id();
               $table->unsignedBigInteger('category_id');  // uuid() or char(26) for UUID or ULID category keys
               $table->string('locale', 16);
               $table->string('name')->nullable();
