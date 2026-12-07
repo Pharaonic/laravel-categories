@@ -16,6 +16,10 @@ use Throwable;
  * When the write opened the transaction, a lost race (deadlock, serialization
  * failure, lock timeout, locked SQLite database, MariaDB error 1020) runs it
  * again, up to ATTEMPTS times in all, with a short growing jittered pause.
+ * A slug another writer took first (SLUG_CONFLICT) has its own budget: when
+ * many writers pick the same slug at once, each round lets only one of them
+ * through, so a crowd needs about as many rounds as it has writers; the
+ * pause is spread wide so the rest stop picking the same next slug.
  * The transaction is opened and closed here rather than with Laravel's
  * transaction(), so every line and nesting level behaves the same. Inside a
  * caller's transaction the write runs once in a savepoint, and a lost race
@@ -26,6 +30,14 @@ use Throwable;
 final class TransactionRunner
 {
     public const ATTEMPTS = 5;
+
+    public const SLUG_ATTEMPTS = 25;
+
+    /**
+     * The code of the RetryableWriteException thrown for a slug another
+     * writer took first.
+     */
+    public const SLUG_CONFLICT = 1;
 
     /**
      * @template T
@@ -39,15 +51,32 @@ final class TransactionRunner
             return self::once($connection, $callback);
         }
 
-        for ($attempt = 1; ; $attempt++) {
+        $attempt = 1;
+        $slugAttempt = 1;
+
+        while (true) {
             try {
                 return self::once($connection, $callback);
             } catch (Throwable $exception) {
-                if ($attempt >= self::ATTEMPTS || ! self::retries($exception)) {
+                if (! self::retries($exception)) {
                     throw $exception;
                 }
 
-                usleep(random_int(5_000, 20_000) * $attempt);
+                if ($exception instanceof RetryableWriteException && $exception->getCode() === self::SLUG_CONFLICT) {
+                    if ($slugAttempt++ >= self::SLUG_ATTEMPTS) {
+                        throw $exception;
+                    }
+
+                    usleep(random_int(1_000, 30_000));
+
+                    continue;
+                }
+
+                if ($attempt >= self::ATTEMPTS) {
+                    throw $exception;
+                }
+
+                usleep(random_int(5_000, 20_000) * $attempt++);
             }
         }
     }
