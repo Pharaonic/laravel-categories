@@ -464,8 +464,8 @@ class Category extends Model
      * Returns the children of every parent outside the result, by the
      * parent's key (roots under the empty string).
      *
-     * @return array<string, list<Category>>
      * @param  Builder<Category>  $query
+     * @return array<string, list<Category>>
      */
     private static function assemble(Builder $query): array
     {
