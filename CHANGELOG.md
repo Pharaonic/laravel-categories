@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## 8.0.0 - Unreleased
+
+First release of the Laravel 8 line, built from 7.0.0.
+
+### Compatibility
+
+- Laravel 8.75+ on PHP 8.0 and 8.1.
+- The same API and behavior as 7.0.0.
+- Under Laravel Octane, each request and job gets its own transaction tracker for the events (`scoped()`, from Laravel 8).
+
 ## 7.0.0 - Unreleased
 
 First release of the Laravel 7 line, built from 6.0.0.
