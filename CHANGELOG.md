@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## 13.0.0 - Unreleased
+
+First release of the Laravel 13 line, built from 12.0.0.
+
+### Compatibility
+
+- Laravel 13 on PHP 8.3, 8.4, 8.5 and 8.6. PHP 8.2 is no longer supported on this line.
+- The same API and behavior as 12.0.0.
+- Laravel Boost 2 installs the guideline and the `categories-development` skill.
+
 ## 12.0.0 - Unreleased
 
 First release of the Laravel 12 line, built from 11.0.0.
