@@ -8,6 +8,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Pharaonic\Laravel\Categories\Exceptions\RetryableWriteException;
 use Pharaonic\Laravel\Categories\Models\Category;
+use Pharaonic\Laravel\Categories\Tests\Fixtures\NonUniqueSlugCategory;
 use Pharaonic\Laravel\Categories\Support\TransactionRunner;
 use Pharaonic\Laravel\Categories\Tests\TestCase;
 
@@ -63,14 +64,13 @@ class TransactionRunnerTest extends TestCase
 
     public function test_a_slug_refused_twice_is_reported_rather_than_retried(): void
     {
-        // Sluggable no longer makes slugs unique, so every run picks the
+        // The model's Sluggable options do not make slugs unique, so every run picks the
         // same taken slug: that is not a race, and the database error
         // reaches the caller.
-        config(['pharaonic.categories.slug' => ['unique' => false]]);
-        Category::create(['name' => 'Phones']);
+        NonUniqueSlugCategory::create(['name' => 'Phones']);
 
         try {
-            Category::create(['name' => 'Phones']);
+            NonUniqueSlugCategory::create(['name' => 'Phones']);
             $this->fail('The taken slug was not reported.');
         } catch (QueryException $exception) {
             $this->assertSame(1, Category::query()->count());
