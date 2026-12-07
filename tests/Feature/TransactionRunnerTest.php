@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Pharaonic\Laravel\Categories\Exceptions\RetryableWriteException;
+use Pharaonic\Laravel\Categories\Models\Category;
 use Pharaonic\Laravel\Categories\Support\TransactionRunner;
 
 test('a slug conflict runs again past the other retries', function () {
@@ -47,4 +49,18 @@ test('other lost races keep the shorter budget', function () {
     })->toThrow(RetryableWriteException::class);
 
     expect($runs)->toBe(TransactionRunner::ATTEMPTS);
+});
+
+test('a slug refused twice is reported rather than retried', function () {
+    // Sluggable no longer makes slugs unique, so every run picks the same
+    // taken slug: that is not a race, and the database error reaches the
+    // caller.
+    config(['pharaonic.categories.slug' => ['unique' => false]]);
+    Category::create(['name' => 'Phones']);
+
+    expect(static function (): void {
+        Category::create(['name' => 'Phones']);
+    })->toThrow(QueryException::class);
+
+    expect(Category::query()->count())->toBe(1);
 });
