@@ -14,6 +14,5 @@ final class CategoryCreated
 {
     public function __construct(
         public Category $category
-    ) {
-    }
+    ) {}
 }

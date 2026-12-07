@@ -47,9 +47,7 @@ abstract class TestCase extends Orchestra
      *
      * @param  \Illuminate\Contracts\Config\Repository  $config
      */
-    protected function configure($config): void
-    {
-    }
+    protected function configure($config): void {}
 
     /**
      * The test database: in-memory SQLite, unless CATEGORIES_DB selects mysql or pgsql.

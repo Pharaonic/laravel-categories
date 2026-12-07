@@ -197,9 +197,7 @@ class Category extends Model
 
         // Thrown when a "deleting" listener cancels the delete, so the
         // children already handled are rolled back with it.
-        $cancelled = new class extends RuntimeException
-        {
-        };
+        $cancelled = new class extends RuntimeException {};
 
         try {
             return (bool) TransactionRunner::run($this->getConnection(), function () use ($cancelled): bool {

@@ -21,6 +21,5 @@ final class CategoriesDetached
     public function __construct(
         public Model $model,
         public Collection $categories
-    ) {
-    }
+    ) {}
 }

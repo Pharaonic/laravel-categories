@@ -9,6 +9,4 @@ use Pharaonic\Laravel\Categories\Models\Categorizable;
 /**
  * A custom pivot model, as an application configures it.
  */
-class CustomCategorizable extends Categorizable
-{
-}
+class CustomCategorizable extends Categorizable {}

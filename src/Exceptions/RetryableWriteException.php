@@ -11,6 +11,4 @@ use RuntimeException;
  * again from the start. The package runs it again when it opened the
  * transaction; inside a caller's transaction the caller receives it.
  */
-final class RetryableWriteException extends RuntimeException
-{
-}
+final class RetryableWriteException extends RuntimeException {}
