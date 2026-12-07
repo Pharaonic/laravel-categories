@@ -1,0 +1,25 @@
+- Getting Started
+  - [Overview](#overview)
+  - [Installation](#installation)
+  - [Configuration](#configuration)
+- Usage
+  - [Basic Usage](#basic-usage)
+  - [The Category Tree](#category-tree)
+  - [Deleting Categories](#deleting-categories)
+  - [Categorizing Models](#categorizing-models)
+  - [Primary Category](#primary-category)
+  - [Querying](#querying)
+  - [Custom and Translated Models](#custom-and-translated-models)
+  - [Events](#events)
+  - [Commands](#commands)
+  - [Key Types and Morph Maps](#key-types-and-morph-maps)
+  - [Integrity and Concurrency](#integrity-and-concurrency)
+- API Reference
+  - [Reference](#api-reference)
+- Examples
+  - [Use Cases](#examples)
+  - [Troubleshooting](#troubleshooting)
+- Community
+  - [Contributors](#contributors)
+- Upgrades
+  - [Upgrade Guide](#upgrade-guide)
